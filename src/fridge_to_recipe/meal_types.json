@@ -1,0 +1,18 @@
+{
+  "source": "Issue #6 (decided 2026-12-03); IDs from docs/research/meal-type-categories.md sections 3-5. Hand-edited; read only by search.py. Side is in no meal type on purpose.",
+  "meal_types": {
+    "breakfast": {
+      "categories": ["Breakfast"],
+      "add_ids": ["52963", "53222", "52872", "52921", "53160", "52854", "52855"]
+    },
+    "main meal": {
+      "categories": ["Beef", "Chicken", "Goat", "Lamb", "Pork", "Seafood", "Pasta", "Vegetarian", "Vegan", "Miscellaneous", "Starter"],
+      "add_ids": []
+    },
+    "dessert": {
+      "categories": ["Dessert"],
+      "add_ids": ["52794"]
+    }
+  },
+  "exclude_ids": ["53527", "53525", "53403", "53115"]
+}

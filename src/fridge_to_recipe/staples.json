@@ -1,0 +1,26 @@
+{
+  "source": "docs/research/themealdb-api.md section 4 (decided 2026-12-01); butter prep variants from docs/research/ingredient-matching.md section 8 item 5. Read only by matching.py (#13 point 12).",
+  "staples": [
+    {"name": "salt", "default": true, "variants": ["salt", "sea salt", "kosher salt", "coarse salt", "table salt"]},
+    {"name": "pepper", "default": true, "variants": ["pepper", "black pepper", "ground black pepper", "peppercorns", "whole black peppercorns"]},
+    {"name": "oil", "default": true, "variants": ["oil", "olive oil", "extra virgin olive oil", "vegetable oil", "sunflower oil", "rapeseed oil", "canola oil"]},
+    {"name": "sugar", "default": true, "variants": ["sugar", "granulated sugar", "caster sugar", "brown sugar"]},
+    {"name": "flour", "default": true, "variants": ["flour", "plain flour", "all purpose flour", "white flour"]},
+    {"name": "butter", "default": true, "variants": ["butter", "unsalted butter", "salted butter", "melted butter", "chilled butter"]},
+    {"name": "garlic", "default": true, "variants": ["garlic", "garlic clove", "minced garlic", "garlic bulb"]},
+    {"name": "canned tomatoes", "default": true, "variants": ["canned tomatoes", "chopped tomatoes", "diced tomatoes", "tinned tomatos"]},
+    {"name": "rice", "default": true, "variants": ["rice", "basmati rice", "jasmine rice", "long grain rice"]},
+    {"name": "pasta", "default": true, "variants": ["spaghetti", "macaroni", "penne pasta", "penne rigate", "bowtie pasta", "linguine pasta"]},
+    {"name": "chickpeas", "default": false, "variants": ["chickpeas", "can of chickpeas"]},
+    {"name": "onion", "default": false, "variants": ["onion"]},
+    {"name": "stock cube", "default": false, "variants": ["stock cube", "chicken stock cube", "vegetable stock cube", "beef stock cubes"]},
+    {"name": "vinegar", "default": false, "variants": ["vinegar"]},
+    {"name": "soy sauce", "default": false, "variants": ["soy sauce"]},
+    {"name": "eggs", "default": false, "variants": ["eggs"]}
+  ],
+  "always_on": ["water", "cold water", "warm water", "boiling water"],
+  "pasta_shapes": [
+    "spaghetti", "macaroni", "penne pasta", "penne rigate", "bowtie pasta", "linguine pasta",
+    "farfalle", "fettuccine", "rigatoni", "tagliatelle", "pappardelle pasta", "paccheri pasta", "vermicelli pasta"
+  ]
+}

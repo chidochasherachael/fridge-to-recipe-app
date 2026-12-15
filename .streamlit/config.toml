@@ -1,0 +1,41 @@
+# The kitchen look: warm cream page, deep green ink, paprika for the one main action,
+# saffron and basil as accents. DM Serif Display for headings and meal names over
+# Nunito Sans; Fredoka (logo and buttons) is loaded in app.css, with the layout.
+[theme]
+base = "light"
+backgroundColor = "#FFF3DC"
+secondaryBackgroundColor = "#FFFAF0"
+textColor = "#1C3326"
+primaryColor = "#C43D1B"
+redColor = "#C43D1B"
+orangeColor = "#C43D1B"
+yellowColor = "#F0A81C"
+greenColor = "#3D7A37"
+redTextColor = "#A8331A"
+orangeTextColor = "#A8331A"
+yellowTextColor = "#8A5A00"
+greenTextColor = "#2F6A2A"
+redBackgroundColor = "#FBE0D6"
+orangeBackgroundColor = "#FBE0D6"
+yellowBackgroundColor = "#FCEBC2"
+greenBackgroundColor = "#E1EDD6"
+linkColor = "#2F6A2A"
+borderColor = "#EBD5AE"
+dataframeBorderColor = "#EBD5AE"
+font = "Nunito Sans:https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap, sans-serif"
+headingFont = "DM Serif Display:https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap, serif"
+headingFontWeights = 400
+headingFontSizes = ["2.4rem", "2rem", "1.25rem"]
+baseFontSize = 17
+baseRadius = "1rem"
+buttonRadius = "full"
+showWidgetBorder = true
+paddingTop = "0.5rem"
+paddingBottom = "3rem"
+
+[client]
+toolbarMode = "minimal"
+
+[server]
+# Serves static/ at /app/static/ (the home-screen icon).
+enableStaticServing = true
