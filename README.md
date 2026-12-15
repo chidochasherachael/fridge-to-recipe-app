@@ -40,17 +40,39 @@ The page is one phone-width column: add a fridge photo, type a list, or both. A 
 
 ## Tests
 
+There are two kinds of test:
+
+- **Offline tests** (the default) never call Claude. They are free and need no API key.
+- **Live tests** call Claude under your key and cost real money: 3 recipe searches and 1 photo read. They need your key in `.env` and the meal cache (`data/meals.json`); the `fridge-setup` skill sets up both.
+
+### With Claude Code: the `fridge-test` skill
+
+Open Claude Code in the repo folder and say what you want. The skill runs `scripts/fridge_test.py` and reports in plain words what passed, what failed and what it cost.
+
+| You say | It runs |
+| --- | --- |
+| "run the tests", "check it still works" | offline tests only |
+| "run the live tests" | every live test, after saying it stops before $0.25 |
+| "run the live search tests" / "…scan tests" | one live part: `--only search` or `--only scan` |
+
+Live tests run only when you ask for them in so many words. "Run the tests" means offline; the skill tells you live tests exist and stops there. It never raises the $0.25 cap, never runs live tests again without being asked again, even after a failure, and never reads your key.
+
+### By hand
+
 ```sh
-uv run pytest            # offline tests: free, no API key needed
-uv run pytest -m live    # live tests: call Claude, cost money, stop at $1 a run
+uv run python scripts/fridge_test.py                         # offline
+uv run python scripts/fridge_test.py --live                  # live, stops before $0.25
+uv run python scripts/fridge_test.py --live --only search    # just the recipe search
+uv run python scripts/fridge_test.py --live --only scan      # just the photo read
 ```
 
-Or in plain words, with what it cost (this is what the `fridge-test` skill runs; in Claude Code, say "run the tests"):
+The $0.25 cap is the most the script allows: `--cap` can lower it but refuses anything above it. A live test starts only while its $0.10 ceiling still fits under the cap, so a run stops before it can overspend. Exit code 0 means everything passed, 1 means a test failed, and 2 means the tests couldn't run or the arguments were refused.
+
+Plain pytest works too, without the plain-words report:
 
 ```sh
-uv run python scripts/fridge_test.py                       # offline
-uv run python scripts/fridge_test.py --live                # live, stops before $0.25
-uv run python scripts/fridge_test.py --live --only scan    # one live part: search or scan
+uv run pytest            # offline tests
+uv run pytest -m live    # live tests, stop at $1 a run (or --live-cap USD)
 ```
 
 When you change dependencies, run `uv export --no-hashes -o requirements.txt` too; a test fails if it is out of date.
